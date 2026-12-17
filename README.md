@@ -1,20 +1,20 @@
-# Prep & Plate v5: Selective meal planning and smarter groceries
+# Prep & Plate v6: Protein-varied planning and simplified groceries
 
-## New in this version
-- Each day has breakfast, lunch and dinner checkboxes. Uncheck a meal or a whole day to remove it from the plan and shopping list.
-- **Generate selected meals** fills only checked slots; **Replace** changes only one checked meal.
-- Grocery list combines equivalent amounts and ingredient names, ignoring simple prep descriptions. For example, 2 garlic cloves minced + 3 cloves garlic sliced = **5 garlic cloves**.
-- Ambiguous ingredient lines and incompatible units remain separate rather than being combined incorrectly. Manually added groceries remain.
+## Improvements
+- Automatically generates only your checked meal slots, balancing **protein variety** with **overlap of ingredients** to reduce the number of distinct grocery items.
+- The replacement button also considers proteins and existing ingredients while leaving other meals unchanged.
+- Grocery quantities combine compatible unit synonyms and simple preparation differences. Examples: `2 garlic cloves minced + 3 cloves garlic sliced = 5 garlic cloves`, `1 tbsp olive oil + 2 tablespoons olive oil = 3 tbsp olive oil`, `2 onions diced + 3 onions chopped = 5 onions`.
+- Preserves manually added groceries, meal selection, recipe editing, fraction scaling, pantry, and backups.
 
-## Deploy on Render
-1. Back up your saved recipes first from Settings. This update keeps the existing v4 browser storage key (`prepplate-v4`) to preserve your v4 data on the same site/browser.
-2. Extract this ZIP and upload **the extracted files** to the root of your GitHub repository, replacing the existing files. Do not upload only the ZIP.
-3. Commit to the branch connected to Render. Check Render Deploys for a successful deployment. If auto-deploy is disabled, trigger a manual deployment.
-4. Open Prep & Plate on your Samsung, refresh, then open Planner. Uncheck unwanted slots and tap Generate selected meals.
+## Updating GitHub and Render
+1. In the existing app, use Settings to export a backup before updating.
+2. Extract this ZIP, then upload the extracted files (not the ZIP) to the root of the GitHub repository linked to Render, replacing the old files.
+3. Commit to the connected branch and check Render's Deploys page. If auto-deploy is disabled, trigger a manual deploy.
+4. Refresh the site on Android and check the Planner and Groceries screens.
 
-## Notes
-- The planner uses saved recipes and free TheMealDB search, and may repeat meals. It does not optimize nutrition or allergies.
-- Recipe imports depend on the website's readable structured recipe data; some sites may block importing.
-- Shopping consolidation is conservative and doesn't convert units (e.g., grams to cups). Verify grocery amounts before shopping.
-- Data remains in your phone browser; there is no cloud account, authentication, or automatic sync. Existing v4 data stays only if you keep the same browser and site origin.
-- Instagram/TikTok AI video extraction remains unavailable.
+## Important limitations
+- This is a heuristic, not an optimization guaranteed to minimize grocery cost or waste. It recognizes protein types mainly from recipe names, so misclassification is possible.
+- It does not automatically account for allergies, exact nutrition targets, packaging sizes, pantry subtraction, or ingredient substitutions.
+- Ingredients with incompatible or unclear units are deliberately left separate. Review the list before shopping.
+- Browser storage key stays `prepplate-v4` to preserve existing v4/v5 data when the site URL and browser are unchanged. Export backups regularly.
+- Online recipe discovery uses TheMealDB's development API; website imports depend on the source's structured data and accessibility. TikTok/Instagram video analysis is not connected.
