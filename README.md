@@ -1,20 +1,22 @@
-# Prep & Plate v6: Protein-varied planning and simplified groceries
+# Prep & Plate v8, Render-ready share-to-app test build
 
-## Improvements
-- Automatically generates only your checked meal slots, balancing **protein variety** with **overlap of ingredients** to reduce the number of distinct grocery items.
-- The replacement button also considers proteins and existing ingredients while leaving other meals unchanged.
-- Grocery quantities combine compatible unit synonyms and simple preparation differences. Examples: `2 garlic cloves minced + 3 cloves garlic sliced = 5 garlic cloves`, `1 tbsp olive oil + 2 tablespoons olive oil = 3 tbsp olive oil`, `2 onions diced + 3 onions chopped = 5 onions`.
-- Preserves manually added groceries, meal selection, recipe editing, fraction scaling, pantry, and backups.
+Upload the extracted files (not the ZIP) to the ROOT of a GitHub repository, and deploy through Render with `render.yaml`. Back up your current app first. This is a rebuilt test version, not a verified in-place upgrade of your v7 code. It retains the `prepplate-v4` localStorage key, but older data structures may not be fully compatible. Consider a separate Render test deployment.
 
-## Updating GitHub and Render
-1. In the existing app, use Settings to export a backup before updating.
-2. Extract this ZIP, then upload the extracted files (not the ZIP) to the root of the GitHub repository linked to Render, replacing the old files.
-3. Commit to the connected branch and check Render's Deploys page. If auto-deploy is disabled, trigger a manual deploy.
-4. Refresh the site on Android and check the Planner and Groceries screens.
+## Samsung Galaxy test
+1. Deploy on Render and open the HTTPS site in Chrome.
+2. Use Chrome menu > Install app. A simple bookmark may not register in the Android share sheet. If the app was installed before v8, uninstall and reinstall after deployment to refresh the manifest share target.
+3. From Instagram or TikTok, tap Share and look for Prep & Plate. The app receives the shared link/text and opens the Share screen.
+4. From Samsung Gallery, share a downloaded MP4 video to Prep & Plate. The app previews it locally. It does NOT upload or analyze the video.
+5. If the target does not appear, verify Chrome installed the PWA, reopen after installation, and check whether the sending app exposes the system share sheet.
 
-## Important limitations
-- This is a heuristic, not an optimization guaranteed to minimize grocery cost or waste. It recognizes protein types mainly from recipe names, so misclassification is possible.
-- It does not automatically account for allergies, exact nutrition targets, packaging sizes, pantry subtraction, or ingredient substitutions.
-- Ingredients with incompatible or unclear units are deliberately left separate. Review the list before shopping.
-- Browser storage key stays `prepplate-v4` to preserve existing v4/v5 data when the site URL and browser are unchanged. Export backups regularly.
-- Online recipe discovery uses TheMealDB's development API; website imports depend on the source's structured data and accessibility. TikTok/Instagram video analysis is not connected.
+## What is implemented
+- Manifest Web Share Target for links, text, and video files.
+- Service worker POST multipart receiver; caches a single pending share and redirects to the Share screen.
+- Share input preserved locally, video preview, clear and save-link actions, error feedback.
+- Basic recipe search, recipe library, meal planning, grocery list, manual extras, backup/restore.
+
+## Known limitations
+- No AI video transcription, extraction, or direct social API access. Shared links are saved as references, not complete recipes.
+- The app will not accept video files over 150 MB via share target. File sharing support varies by sender.
+- The v8 rebuilt version does not reproduce all v7 recipe-import and nutrition features. Keep your current v7 deployment until you confirm this test build meets your needs.
+- The video is temporarily cached on-device by the service worker, then previewed; it is not sent to Render.
