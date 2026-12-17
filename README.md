@@ -1,14 +1,22 @@
-# Prep & Plate v7
+# Prep & Plate v8, Render-ready share-to-app test build
 
-Full Render-ready personal meal-planning web app. Upload all files in this folder to the root of your GitHub repository (not the ZIP itself). In Render, connect the repository as a Blueprint using `render.yaml`; or configure a Python web service with build command `pip install -r requirements.txt` and start command `python server.py`. Check deployment logs, then reload the same Render URL on your phone.
+Upload the extracted files (not the ZIP) to the ROOT of a GitHub repository, and deploy through Render with `render.yaml`. Back up your current app first. This is a rebuilt test version, not a verified in-place upgrade of your v7 code. It retains the `prepplate-v4` localStorage key, but older data structures may not be fully compatible. Consider a separate Render test deployment.
 
-## What's new
-- Meal-plan generation searches a broader pool of free TheMealDB recipes and more strongly discourages repeating recipe, protein type, and cuisine. Ingredient overlap remains a secondary consideration. Results depend on available recipes; perfect diversity is not guaranteed.
-- TikTok/Instagram recipe entry: paste a post link and the creator's caption or your own transcript/notes with Ingredients and Instructions. Preview and edit the extracted recipe before saving. Optional video file picker records its filename in the interface only. **No automatic video download, upload, speech transcription, or visual analysis is implemented.** Public post links alone cannot be converted into full recipes in this version.
-- Recipe library, selected meal slots, replace-meal action, grocery combining and custom grocery items, pantry, backup/restore, recipe scaling, and website import remain available.
+## Samsung Galaxy test
+1. Deploy on Render and open the HTTPS site in Chrome.
+2. Use Chrome menu > Install app. A simple bookmark may not register in the Android share sheet. If the app was installed before v8, uninstall and reinstall after deployment to refresh the manifest share target.
+3. From Instagram or TikTok, tap Share and look for Prep & Plate. The app receives the shared link/text and opens the Share screen.
+4. From Samsung Gallery, share a downloaded MP4 video to Prep & Plate. The app previews it locally. It does NOT upload or analyze the video.
+5. If the target does not appear, verify Chrome installed the PWA, reopen after installation, and check whether the sending app exposes the system share sheet.
 
-## Data and privacy
-App data is stored in this browser's localStorage, using the same `prepplate-v4` key as earlier builds. Export a JSON backup before upgrading. A private GitHub repository does not make the deployed Render URL private. Social text is handled locally in the browser; the optional video file is not sent to a server.
+## What is implemented
+- Manifest Web Share Target for links, text, and video files.
+- Service worker POST multipart receiver; caches a single pending share and redirects to the Share screen.
+- Share input preserved locally, video preview, clear and save-link actions, error feedback.
+- Basic recipe search, recipe library, meal planning, grocery list, manual extras, backup/restore.
 
-## Limitations
-Website importing relies on accessible structured recipe information. Recipe measurements and grocery normalization are best effort; verify amounts before shopping. Nutritional values depend on source data and may be incomplete. This is a testing build, not a verified production release.
+## Known limitations
+- No AI video transcription, extraction, or direct social API access. Shared links are saved as references, not complete recipes.
+- The app will not accept video files over 150 MB via share target. File sharing support varies by sender.
+- The v8 rebuilt version does not reproduce all v7 recipe-import and nutrition features. Keep your current v7 deployment until you confirm this test build meets your needs.
+- The video is temporarily cached on-device by the service worker, then previewed; it is not sent to Render.
