@@ -1,20 +1,14 @@
-# Prep & Plate v6: Protein-varied planning and simplified groceries
+# Prep & Plate v7
 
-## Improvements
-- Automatically generates only your checked meal slots, balancing **protein variety** with **overlap of ingredients** to reduce the number of distinct grocery items.
-- The replacement button also considers proteins and existing ingredients while leaving other meals unchanged.
-- Grocery quantities combine compatible unit synonyms and simple preparation differences. Examples: `2 garlic cloves minced + 3 cloves garlic sliced = 5 garlic cloves`, `1 tbsp olive oil + 2 tablespoons olive oil = 3 tbsp olive oil`, `2 onions diced + 3 onions chopped = 5 onions`.
-- Preserves manually added groceries, meal selection, recipe editing, fraction scaling, pantry, and backups.
+Full Render-ready personal meal-planning web app. Upload all files in this folder to the root of your GitHub repository (not the ZIP itself). In Render, connect the repository as a Blueprint using `render.yaml`; or configure a Python web service with build command `pip install -r requirements.txt` and start command `python server.py`. Check deployment logs, then reload the same Render URL on your phone.
 
-## Updating GitHub and Render
-1. In the existing app, use Settings to export a backup before updating.
-2. Extract this ZIP, then upload the extracted files (not the ZIP) to the root of the GitHub repository linked to Render, replacing the old files.
-3. Commit to the connected branch and check Render's Deploys page. If auto-deploy is disabled, trigger a manual deploy.
-4. Refresh the site on Android and check the Planner and Groceries screens.
+## What's new
+- Meal-plan generation searches a broader pool of free TheMealDB recipes and more strongly discourages repeating recipe, protein type, and cuisine. Ingredient overlap remains a secondary consideration. Results depend on available recipes; perfect diversity is not guaranteed.
+- TikTok/Instagram recipe entry: paste a post link and the creator's caption or your own transcript/notes with Ingredients and Instructions. Preview and edit the extracted recipe before saving. Optional video file picker records its filename in the interface only. **No automatic video download, upload, speech transcription, or visual analysis is implemented.** Public post links alone cannot be converted into full recipes in this version.
+- Recipe library, selected meal slots, replace-meal action, grocery combining and custom grocery items, pantry, backup/restore, recipe scaling, and website import remain available.
 
-## Important limitations
-- This is a heuristic, not an optimization guaranteed to minimize grocery cost or waste. It recognizes protein types mainly from recipe names, so misclassification is possible.
-- It does not automatically account for allergies, exact nutrition targets, packaging sizes, pantry subtraction, or ingredient substitutions.
-- Ingredients with incompatible or unclear units are deliberately left separate. Review the list before shopping.
-- Browser storage key stays `prepplate-v4` to preserve existing v4/v5 data when the site URL and browser are unchanged. Export backups regularly.
-- Online recipe discovery uses TheMealDB's development API; website imports depend on the source's structured data and accessibility. TikTok/Instagram video analysis is not connected.
+## Data and privacy
+App data is stored in this browser's localStorage, using the same `prepplate-v4` key as earlier builds. Export a JSON backup before upgrading. A private GitHub repository does not make the deployed Render URL private. Social text is handled locally in the browser; the optional video file is not sent to a server.
+
+## Limitations
+Website importing relies on accessible structured recipe information. Recipe measurements and grocery normalization are best effort; verify amounts before shopping. Nutritional values depend on source data and may be incomplete. This is a testing build, not a verified production release.
